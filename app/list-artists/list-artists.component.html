@@ -1,0 +1,13 @@
+<p>Loaded list-artists.component</p>
+
+<div class="list-group" *ngIf="!selectedArtist">
+  <button class="list-group-item"
+          *ngFor="let artist of artists"
+          (click)="onSelectArtist(artist)">
+    {{ artist.artist }}
+  </button>
+</div>
+
+<div *ngIf="selectedArtist">
+  <app-list-albums [artist]="selectedArtist"></app-list-albums>
+</div>
